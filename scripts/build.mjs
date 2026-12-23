@@ -5,7 +5,7 @@ import { rmSync, mkdirSync, cpSync, readFileSync, writeFileSync } from 'node:fs'
 // Dominio definitivo (nunca *.vercel.app). Sustituir [DOMAINE] o definir SITE_URL en Vercel.
 const SITE_URL = (process.env.SITE_URL || 'https://[DOMAINE]').replace(/\/$/, '');
 // Identificador del formulario Tally (lo que va después de tally.so/r/).
-const TALLY_ID = '';
+const TALLY_ID = 'vX2xMQ';
 const TEL = '+34600119893';
 const TEL_TXT = '+34 600 119 893';
 // ─────────────────────────────────────────────────────────────────────────
