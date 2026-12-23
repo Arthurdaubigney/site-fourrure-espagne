@@ -1,0 +1,13 @@
+{
+"valor": {"q":"¿Cuál es el valor de un abrigo de visón?","a":"Depende de la calidad de la piel, el largo, el corte, la talla, la etiqueta, el estado y la demanda del momento. Por eso no damos una cifra sin ver fotografías de la prenda."},
+"estado": {"q":"¿Compran abrigos de piel en mal estado?","a":"Sí, los estudiamos en cualquier estado: usados, rasgados, manchados, apolillados o con el forro roto. No hace falta limpiarlos ni repararlos antes."},
+"tipos": {"q":"¿Qué pieles y prendas les interesan?","a":"Visón, zorro, astracán, marta cibelina, chinchilla y abrigos de firma; también chaquetones, estolas, cuellos, gorros y accesorios de piel natural."},
+"gratis": {"q":"¿Tiene algún coste la tasación?","a":"No. Es gratuita y puede rechazar la oferta sin dar explicaciones."},
+"pago": {"q":"¿Cómo se realiza el pago?","a":"Pago por transferencia bancaria."},
+"datos": {"q":"¿Qué pasa con mis datos y mis fotos?","a":"Se utilizan para estudiar su solicitud y no se publican. Puede consultar el detalle en la política de privacidad."},
+"firmas": {"q":"¿Les interesan los abrigos de grandes firmas?","a":"Sí. La etiqueta y, si lo conserva, el certificado de origen ayudan a identificar la prenda, aunque no son imprescindibles para estudiarla."},
+"precio": {"q":"¿Cómo se calcula la oferta?","a":"Miramos el tipo y la calidad de la piel, la firma, el corte, la talla, la conservación y la demanda que tiene hoy una prenda así."},
+"antiguo": {"q":"¿Tiene valor un abrigo de piel antiguo o pasado de moda?","a":"Puede tenerlo. Depende de la piel y de su conservación, así que merece la pena enviar unas fotografías antes de descartarlo."},
+"compro": {"q":"¿Se puede vender una sola estola o un cuello suelto?","a":"Sí. Puede enviarnos una estola de visón, un cuello de zorro o varias prendas a la vez."},
+"formulario": {"q":"¿Qué debo incluir en el formulario?","a":"El tipo de piel si lo conoce, la etiqueta, la talla, el estado y unas fotografías nítidas: conjunto, forro, etiqueta y desperfectos, si los hay."}
+}
