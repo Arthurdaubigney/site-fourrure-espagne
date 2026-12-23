@@ -43,9 +43,8 @@
     background: linear-gradient(100deg, #94652e 0%, #f1dbaa 30%, #cd9e57 50%, #f1dbaa 70%, #94652e 100%);
     background-size: 220% 100%;
     -webkit-background-clip: text; background-clip: text; color: transparent;
-    animation: shimmer 7s linear infinite;
   }
-  .eyebrow { @apply text-[11px] uppercase tracking-[0.32em] text-gold-400; }
+  .eyebrow { @apply text-[12px] uppercase tracking-[0.32em] text-gold-400; }
   .btn-gold {
     @apply relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-full px-8 py-4 text-[13px] font-medium uppercase tracking-[0.18em] text-[#240a10];
     background: linear-gradient(120deg, #b4803c, #f1dbaa 45%, #cd9e57 60%, #94652e);
@@ -100,7 +99,7 @@
 .marquee-track { animation: marquee 100s linear infinite; }
 .marquee:hover .marquee-track { animation-play-state: paused; }
 @keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(205,158,87,.55); } 100% { box-shadow: 0 0 0 22px rgba(205,158,87,0); } }
-.pulse-ring { animation: pulse-ring 2.6s ease-out infinite; }
+.pulse-ring { animation: pulse-ring 2.6s ease-out 2; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -136,3 +135,10 @@
 @keyframes rise { from { transform: translateY(18px); } to { transform: none; } }
 @keyframes line-up { from { transform: translateY(35%); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { #top > section:first-child .reveal, #top > section:first-child .line-mask > span { animation: none; } }
+
+.marquee.paused .marquee-track { animation-play-state: paused; }
+.marquee-toggle { position: absolute; right: .5rem; top: 50%; z-index: 1; transform: translateY(-50%); width: 2rem; height: 2rem; border-radius: 999px; border: 1px solid rgba(205,158,87,.5); background: rgb(var(--ink-950)); color: #e2be7a; font-size: .6rem; }
+@media (prefers-reduced-motion: reduce) { .marquee-toggle { display: none; } }
+.skip-link { position: fixed; left: 1rem; top: -5rem; z-index: 80; border-radius: 999px; background: #e2be7a; color: #240a10; padding: .75rem 1.25rem; font-size: .9rem; }
+.skip-link:focus { top: 1rem; }
+@media (max-width: 767px) { html { scroll-padding-bottom: 6rem; } }

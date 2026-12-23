@@ -37,7 +37,7 @@ function faqBlock(set) {
 }
 
 function tallyBlock() {
-  if (!TALLY_ID) return `<div class="border border-dashed border-gold-400/60 px-6 py-16 text-center"><p class="font-display text-3xl text-gold-200">Formulario disponible en breve</p><p class="mx-auto mt-4 max-w-md text-sm text-bone/70">Mientras tanto, puede llamarnos.</p><a href="tel:${TEL}" data-cta="form-tel" class="btn-gold mt-8">${TEL_TXT}</a></div>`;
+  if (!TALLY_ID) return `<div class="border border-dashed border-gold-400/60 px-6 py-16 text-center"><p class="font-display text-3xl text-gold-200">Formulario disponible en breve</p><p class="mx-auto mt-4 max-w-md text-[15px] text-bone/70">Mientras tanto, puede llamarnos.</p><a href="tel:${TEL}" data-cta="form-tel" class="btn-gold mt-8">${TEL_TXT}</a></div>`;
   return `<iframe data-tally-src="https://tally.so/embed/${TALLY_ID}?dynamicHeight=1" width="100%" height="600" frameborder="0" marginheight="0" marginwidth="0" title="Formulario de tasación — Casa Memoria" class="block w-full"></iframe>
 <noscript><p class="text-center"><a class="text-gold-300 underline" href="https://tally.so/r/${TALLY_ID}" rel="noopener">Abrir el formulario de tasación</a></p></noscript>`;
 }

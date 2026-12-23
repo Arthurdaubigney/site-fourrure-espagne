@@ -60,10 +60,17 @@
     btn.setAttribute('aria-expanded', open); menu.setAttribute('aria-hidden', !open);
     menu.classList.toggle('opacity-0', !open); menu.classList.toggle('invisible', !open); menu.classList.toggle('pointer-events-none', !open);
     menu.classList.toggle('translate-y-[-4%]', !open); document.body.style.overflow = open ? 'hidden' : '';
+    $$('main, footer').forEach((el) => { el.inert = open; });
+    btn.setAttribute('aria-label', open ? 'Cerrar el menú' : 'Abrir el menú');
   };
   btn.addEventListener('click', () => setMenu(btn.getAttribute('aria-expanded') !== 'true'));
   $$('a', menu).forEach((a) => a.addEventListener('click', () => setMenu(false)));
-  addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { setMenu(false); btn.focus(); } });
+  $$('.marquee-toggle').forEach((b) => b.addEventListener('click', () => {
+    const paused = b.parentElement.classList.toggle('paused');
+    b.setAttribute('aria-pressed', paused);
+    b.firstElementChild.textContent = paused ? '▶' : '❚❚';
+  }));
   if (form) $$('a[data-cta="mobile-form"], #mobileMenu a.btn-gold').forEach((a) => a.setAttribute('href', '#estimation'));
 
   // Consentimiento de cookies (Google Consent Mode v2)
