@@ -78,9 +78,10 @@
     try { localStorage.setItem('cm_consent', JSON.stringify({ v, t: Date.now() })); } catch (e) {}
     gtag('consent', 'update', { ad_storage: v, ad_user_data: v, ad_personalization: v, analytics_storage: v });
     if (v === 'denied') document.cookie.split(';').map((c) => c.split('=')[0].trim()).filter((n) => /^_(gcl|ga)/.test(n)).forEach((n) => {
-      const host = location.hostname.split('.').slice(-2).join('.');
       document.cookie = `${n}=; Max-Age=0; path=/`;
-      document.cookie = `${n}=; Max-Age=0; path=/; domain=.${host}`;
+      // Google puede fijar la cookie en cualquier nivel del dominio
+      const parts = location.hostname.split('.');
+      for (let i = 0; i < parts.length - 1; i++) document.cookie = `${n}=; Max-Age=0; path=/; domain=.${parts.slice(i).join('.')}`;
     });
     showBanner(false);
   }));
