@@ -2,8 +2,8 @@ import { execSync } from 'node:child_process';
 import { rmSync, mkdirSync, cpSync, readFileSync, writeFileSync } from 'node:fs';
 
 // ── Ajustes ──────────────────────────────────────────────────────────────
-// Dominio definitivo (nunca *.vercel.app). Sustituir [DOMAINE] o definir SITE_URL en Vercel.
-const SITE_URL = (process.env.SITE_URL || 'https://[DOMAINE]').replace(/\/$/, '');
+// Dominio definitivo (nunca *.vercel.app).
+const SITE_URL = (process.env.SITE_URL || 'https://www.casa-memoria.es').replace(/\/$/, '');
 // Identificador del formulario Tally (lo que va después de tally.so/r/).
 const TALLY_ID = 'vX2xMQ';
 const TEL = '+34600119893';
