@@ -129,3 +129,10 @@
 .legal ul { list-style: disc; padding-left: 1.25rem; }
 .legal a { @apply text-gold-300 underline underline-offset-4; }
 .legal th, .legal td { @apply border border-gold-400/20 p-3 text-left align-top; }
+
+/* Primera pantalla: visible desde el primer pintado, con entrada solo en CSS */
+#top > section:first-child .reveal { opacity: 1; filter: none; transform: none; transition: none; animation: rise .8s cubic-bezier(.22,1,.36,1) var(--d, 0ms) both; }
+#top > section:first-child .line-mask > span { transform: none; transition: none; animation: line-up 1s cubic-bezier(.22,1,.36,1) var(--d, 0ms) both; }
+@keyframes rise { from { transform: translateY(18px); } to { transform: none; } }
+@keyframes line-up { from { transform: translateY(35%); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { #top > section:first-child .reveal, #top > section:first-child .line-mask > span { animation: none; } }

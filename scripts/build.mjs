@@ -1,5 +1,5 @@
 import { execSync } from 'node:child_process';
-import { rmSync, mkdirSync, cpSync, readFileSync, writeFileSync } from 'node:fs';
+import { rmSync, mkdirSync, cpSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
 
 // ── Ajustes ──────────────────────────────────────────────────────────────
 // Dominio definitivo (nunca *.vercel.app).
@@ -43,11 +43,25 @@ function tallyBlock() {
 }
 
 const ZONES = ['Madrid', 'Pozuelo de Alarcón', 'La Moraleja', 'Las Rozas de Madrid', 'Majadahonda', 'Boadilla del Monte', 'Aravaca', 'Alcobendas', 'Tres Cantos', 'Comunidad de Madrid'];
+// Sirve cada foto en WebP con el ancho adecuado a la pantalla
+const WEBP = readdirSync('src/img').filter((f) => f.endsWith('.webp'));
+function responsive(html) {
+  return html.replace(/<img [^>]*?src="\/assets\/img\/([\w-]+)\.jpg"[^>]*>/g, (tag, name) => {
+    const widths = WEBP.map((f) => f.match(new RegExp(`^${name}-(\\d+)\\.webp$`))).filter(Boolean).map((m) => Number(m[1])).sort((a, b) => a - b);
+    if (!widths.length) return tag;
+    const sizes = (tag.match(/data-sizes="([^"]*)"/) || [])[1] || '(min-width: 1024px) 50vw, 100vw';
+    const set = widths.map((w) => `/assets/img/${name}-${w}.webp ${w}w`).join(', ');
+    return tag.replace(/ data-sizes="[^"]*"/, '').replace(`src="/assets/img/${name}.jpg"`, `src="/assets/img/${name}-${widths.at(-1)}.webp" srcset="${set}" sizes="${sizes}" decoding="async"`);
+  });
+}
+
+const CRUMBS = { '/abrigos-de-piel-de-lujo': 'Vender abrigo de visón', '/abrigos-de-piel-usados': 'Vender abrigo de piel usado', '/contacto': 'Tasación de abrigo de piel' };
+
 const ld = {
   '@context': 'https://schema.org', '@graph': [
     { '@type': 'Organization', '@id': `${SITE_URL}/#org`, name: 'Casa Memoria', url: `${SITE_URL}/`, logo: `${SITE_URL}/favicon.svg`, telephone: TEL },
     { '@type': 'WebSite', '@id': `${SITE_URL}/#site`, url: `${SITE_URL}/`, name: 'Casa Memoria', inLanguage: 'es-ES', publisher: { '@id': `${SITE_URL}/#org` } },
-    { '@type': 'Service', name: 'Compra y tasación de abrigos de piel', serviceType: 'Compra de pieles', provider: { '@id': `${SITE_URL}/#org` }, areaServed: ZONES },
+    { '@type': 'Service', name: 'Compra y tasación de abrigos de piel', serviceType: 'Compra de pieles', provider: { '@id': `${SITE_URL}/#org` }, areaServed: ZONES.map((name) => ({ '@type': 'Place', name })) },
   ],
 };
 
@@ -56,6 +70,7 @@ mkdirSync('dist/assets/fonts', { recursive: true });
 cpSync('src/img', 'dist/assets/img', { recursive: true });
 cpSync('src/app.js', 'dist/assets/app.js');
 cpSync('src/favicon.svg', 'dist/favicon.svg');
+cpSync('src/apple-touch-icon.png', 'dist/apple-touch-icon.png');
 // Fuentes alojadas en el propio sitio (sin peticiones a terceros)
 for (const w of [300, 400, 500, 600]) for (const s of ['normal', 'italic']) {
   const f = `cormorant-garamond-latin-${w}-${s}.woff2`;
@@ -73,6 +88,13 @@ for (const [file, path] of Object.entries({ ...PAGES, ...HIDDEN })) {
   html = html.replace('<!--@tally-->', () => tallyBlock());
   html = html.replace(/<!--@faq (\w+)-->/g, (_, s) => faqBlock(s));
   if (path === '/') html = html.replace('</head>', () => `  <script type="application/ld+json">${JSON.stringify(ld)}</script>\n</head>`);
+  if (CRUMBS[path]) {
+    const bc = { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Inicio', item: `${SITE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: CRUMBS[path], item: `${SITE_URL}${path}` }] };
+    html = html.replace('</head>', () => `  <script type="application/ld+json">${JSON.stringify(bc)}</script>\n</head>`);
+  }
+  html = responsive(html);
   html = html.replaceAll('%TITLE%', title).replaceAll('%DESC%', desc).replaceAll('%PATH%', path).replaceAll('%SITE_URL%', SITE_URL).replaceAll('%TEL_TXT%', TEL_TXT).replaceAll('%TEL%', TEL);
   if (Object.values(HIDDEN).includes(path)) html = html.replace(/<link rel="canonical"[^>]*>\s*/, '').replace(/<meta property="og:url"[^>]*>\s*/, '').replace('index, follow, max-image-preview:large', 'noindex, nofollow');
   writeFileSync(`dist/${file}`, html);
